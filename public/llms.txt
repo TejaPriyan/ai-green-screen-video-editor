@@ -1,0 +1,7 @@
+# ChromaForge — Browser Green Screen Video Studio
+
+> Real-time WebGL2 chroma-key green/blue screen video editor built with Next.js 16, React 19, TypeScript, and optional PostgreSQL/Drizzle preset sharing. All video processing stays locally in your browser.
+
+- Live App: https://tejapriyan-green-screen-studio.vercel.app/
+- Repository: https://github.com/TejaPriyan/ai-green-screen-video-editor
+- Author: Teja Priyan (https://github.com/TejaPriyan)
