@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { getMemoryPresets } from "@/lib/memoryPresets";
 import type { Settings } from "@/lib/types";
 import { SceneThumb } from "./TemplateCard";
 
@@ -43,11 +44,15 @@ export function CommunityLooks({
     setLoading(true);
     try {
       const r = await fetch(`/api/presets?sort=${sort}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("static");
       const j = await r.json();
       setItems(j.presets ?? []);
       setErr(j.error ?? "");
     } catch {
-      setErr("Could not load community looks");
+      const local = getMemoryPresets().map((p) => ({ ...p, settings: p.settings as Settings }));
+      local.sort((a, b) => (sort === "likes" ? b.likes - a.likes : b.id - a.id));
+      setItems(local);
+      setErr("");
     }
     setLoading(false);
   }, [sort]);
